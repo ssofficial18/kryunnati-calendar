@@ -41,7 +41,7 @@ export function SidebarContent({ onNavigate, mobile }: SidebarProps) {
         )}
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+      <nav className="flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 py-4">
         {NAV_ITEMS.map((item) => {
           const active = pathname === item.href;
           return (

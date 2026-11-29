@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Bell, Menu, Search, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSettings } from '@/lib/store';
@@ -91,19 +92,22 @@ export function Header() {
         </div>
       </div>
 
-      {open && (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <div
-            className={cn('absolute inset-0 bg-foreground/40 backdrop-blur-sm animate-fade-in')}
-            onClick={() => setOpen(false)}
-          />
-          <aside className="absolute left-0 top-0 h-full w-72 max-w-[85vw] bg-card shadow-2xl animate-fade-in">
-            <SidebarContent mobile onNavigate={() => setOpen(false)} />
-          </aside>
-        </div>
-      )}
-
       <EventDialog open={eventOpen} onClose={() => setEventOpen(false)} defaultDate={today || undefined} />
+
+      {open &&
+        createPortal(
+          <div className="fixed inset-0 z-[60] lg:hidden">
+            <div
+              className="absolute inset-0 h-full w-full bg-foreground/50 backdrop-blur-sm animate-fade-in"
+              onClick={() => setOpen(false)}
+              aria-hidden="true"
+            />
+            <aside className="absolute inset-y-0 left-0 flex h-[100dvh] w-72 max-w-[85vw] flex-col bg-card shadow-2xl animate-fade-in">
+              <SidebarContent mobile onNavigate={() => setOpen(false)} />
+            </aside>
+          </div>,
+          document.body
+        )}
     </header>
   );
 }
