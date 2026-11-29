@@ -1,19 +1,22 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { createPortal } from 'react-dom';
-import { Bell, Menu, Search, Plus } from 'lucide-react';
+import { Bell, LogOut, Menu, Search, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useSettings } from '@/lib/store';
 import { useToday } from '@/hooks/use-today';
+import { useAuth } from '@/components/auth-provider';
 import { EventDialog } from '@/components/events/event-dialog';
 import { SidebarContent } from './sidebar';
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [eventOpen, setEventOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const today = useToday();
-  const settings = useSettings();
+  const { user, displayName, signOut } = useAuth();
+  const router = useRouter();
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -22,12 +25,20 @@ export function Header() {
     };
   }, [open]);
 
-  const initials = (settings.displayName.trim() || 'Me')
+  const name = displayName.trim() || user?.email?.split('@')[0] || 'there';
+  const initials = name
     .split(/\s+/)
     .map((w) => w[0])
     .join('')
     .slice(0, 2)
     .toUpperCase();
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    await signOut();
+    setSigningOut(false);
+    router.replace('/login');
+  };
 
   return (
     <header className="sticky top-0 z-30 border-b bg-background/80 backdrop-blur-md">
@@ -51,7 +62,7 @@ export function Header() {
               : '\u00A0'}
           </p>
           <p className="text-xs text-muted-foreground">
-            {settings.displayName.trim() ? `Welcome, ${settings.displayName.trim()}` : 'Welcome back'}
+            {`Welcome, ${name}`}
           </p>
         </div>
 
@@ -83,12 +94,22 @@ export function Header() {
           </button>
 
           <button
-            onClick={() => setOpen(true)}
-            aria-label="Open profile menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground transition-transform duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95 lg:hidden"
+            onClick={handleSignOut}
+            disabled={signingOut}
+            aria-label="Sign out"
+            title={`Sign out (${name})`}
+            className="flex h-9 items-center gap-2 rounded-xl border px-3 text-xs font-semibold text-foreground transition-all duration-200 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 disabled:opacity-60"
+          >
+            <LogOut className="h-4 w-4" />
+            <span className="hidden sm:inline">Sign out</span>
+          </button>
+
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground"
           >
             {initials}
-          </button>
+          </span>
         </div>
       </div>
 
