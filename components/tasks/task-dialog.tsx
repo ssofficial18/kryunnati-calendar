@@ -98,7 +98,7 @@ export function TaskDialog({ open, onClose, task = null, defaultDate }: TaskDial
         role="dialog"
         aria-modal="true"
         aria-label={task ? 'Edit task' : 'New task'}
-        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border bg-card p-6 shadow-2xl animate-fade-up sm:rounded-2xl"
+        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border bg-card p-4 shadow-2xl animate-fade-up sm:rounded-2xl sm:p-6"
       >
         <h2 className="font-display text-lg font-bold text-foreground">
           {task ? 'Edit task' : 'New task'}
@@ -203,7 +203,7 @@ export function TaskDialog({ open, onClose, task = null, defaultDate }: TaskDial
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end sm:gap-3">
             <button
               type="button"
               onClick={onClose}

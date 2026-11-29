@@ -149,12 +149,15 @@ export default function CalendarPage() {
   return (
     <div className="mx-auto max-w-7xl animate-fade-up">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Calendar
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 hidden text-sm text-muted-foreground sm:block">
             Click a time slot to create an event. Drag events to reschedule.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground sm:hidden">
+            Tap a slot to create an event.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -209,7 +212,7 @@ export default function CalendarPage() {
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
-          <h2 className="text-sm font-semibold text-foreground sm:text-base">{headerLabel}</h2>
+          <h2 className="min-w-0 truncate text-sm font-semibold text-foreground sm:text-base">{headerLabel}</h2>
         </div>
 
         {/* ---------- MONTH ---------- */}
@@ -221,7 +224,8 @@ export default function CalendarPage() {
                   key={d}
                   className="text-center text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
                 >
-                  {d}
+                  <span className="sm:hidden">{d.charAt(0)}</span>
+                  <span className="hidden sm:inline">{d}</span>
                 </div>
               ))}
             </div>
@@ -334,7 +338,7 @@ export default function CalendarPage() {
                                 'flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left transition-all duration-200 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99]'
                               )}
                             >
-                              <span className="w-24 shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">
+                              <span className="w-20 shrink-0 text-xs font-semibold tabular-nums text-muted-foreground sm:w-24">
                                 {o.event.allDay
                                   ? 'All day'
                                   : `${o.event.startTime} – ${o.event.endTime}`}
@@ -424,7 +428,14 @@ function Timeline({
   const gridH = 24 * HOUR_H;
 
   return (
-    <div>
+    <div className="overflow-x-auto">
+      <div
+        style={
+          days.length > 1
+            ? { minWidth: `${56 + days.length * 110}px` }
+            : undefined
+        }
+      >
       {/* Day headers */}
       <div
         className="grid"
@@ -583,6 +594,7 @@ function Timeline({
         </div>
       </div>
 
+      </div>
     </div>
   );
 }
@@ -651,7 +663,7 @@ function DayDetail({
                   onClick={() => onEdit(o.event)}
                   className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border px-3 py-2 text-left transition-all duration-200 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99]"
                 >
-                  <span className="w-24 shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">
+                  <span className="w-16 shrink-0 text-xs font-semibold tabular-nums text-muted-foreground sm:w-24">
                     {o.event.allDay ? 'All day' : `${o.event.startTime} – ${o.event.endTime}`}
                   </span>
                   <span className={cn('h-6 w-1 rounded-full', EVENT_COLORS[o.event.color].dot)} />

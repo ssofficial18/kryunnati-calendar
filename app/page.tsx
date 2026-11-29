@@ -148,7 +148,7 @@ export default function DashboardPage() {
         </button>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-3">
         {/* Today's timeline */}
         <SectionCard
           title="Today's Schedule"
@@ -158,7 +158,7 @@ export default function DashboardPage() {
           action={
             <Link
               href="/calendar"
-              className="flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+              className="flex shrink-0 items-center gap-1 text-xs font-medium text-primary transition-colors hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
             >
               Full calendar <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -354,17 +354,22 @@ export default function DashboardPage() {
           return (
             <ul className="divide-y">
               {list.map(({ dateKey, occ }) => (
-                <li key={`${occ.event.id}-${dateKey}`} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+                <li key={`${occ.event.id}-${dateKey}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3 first:pt-0 last:pb-0">
                   <span className="w-28 shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">
                     {dateKey === today
                       ? `Today ${occ.event.allDay ? '' : occ.event.startTime}`
                       : format(parseISO(`${dateKey}T00:00:00`), 'EEE, MMM d')}
                     {occ.event.allDay ? ' · All day' : ''}
                   </span>
-                  <span className={cn('h-7 w-1 rounded-full', EVENT_COLORS[occ.event.color].dot)} />
+                  <span className={cn('h-7 w-1 shrink-0 rounded-full', EVENT_COLORS[occ.event.color].dot)} />
                   <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                     {occ.event.title}
                   </span>
+                  {occ.event.location && (
+                    <span className="flex w-full items-center gap-1 text-xs text-muted-foreground min-[400px]:w-auto sm:hidden">
+                      <MapPin className="h-3 w-3" /> {occ.event.location}
+                    </span>
+                  )}
                   {occ.event.location && (
                     <span className="hidden items-center gap-1 text-xs text-muted-foreground sm:flex">
                       <MapPin className="h-3 w-3" /> {occ.event.location}
